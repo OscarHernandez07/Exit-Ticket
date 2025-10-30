@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz With Explanations</title>
+  
+<style>
+  /* Body */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4a148c); /* deep purple → coral */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  /* Quiz Container */
+  .quiz-container {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    padding: 35px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Heading */
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* Question */
+  .question {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option {
+    background: linear-gradient(135deg, #7b1fa2, #ff8a65); /* purple → coral gradient */
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+  }
+
+  .option:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+  }
+
+  /* Next Button */
+  .next-btn {
+    margin-top: 25px;
+    background: #ff5722; /* strong coral button */
+    border: none;
+    padding: 14px 26px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .next-btn:disabled {
+    background: rgba(255,255,255,0.3);
+    cursor: not-allowed;
+  }
+
+  .next-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 7px 25px rgba(0,0,0,0.35);
+  }
+
+  /* Result */
+  .result {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 25px;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* Explanation */
+  .explanation {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    .question { font-size: 17px; }
+    .option { font-size: 15px; padding: 12px; }
+    .next-btn { font-size: 15px; padding: 12px 22px; width: 100%; }
+    .explanation { font-size: 14px; padding: 12px; }
+  }
+
+  .Oscar{
+    font-size: 12px;
+  }
+
+</style>
+
+
+</head>
+<body>
+<div class="subject-heading" style="font-size: 40px; font-weight: 600; color: #fff; margin-bottom: 3rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);">
+        AP Psychology
+    </div>
+  <div class="quiz-container">
+    <h1>Exit Ticket</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled>Next</button>
+      <div class="result" id="result"></div>
+    </div>
+    
+  </div>
+  <div> <p class="Oscar">Created by Oscar</p></div>
+  <script>
+    const questions = [
+  {
+    question: "1. What is signal theory?",
+    options: [
+      "A. The study of how the brain interprets language",
+      "B. The idea that we detect stimuli based on both the signal’s strength and our mental state",
+      "C. The process of converting light into color perception",
+      "D. The way neurons communicate using electricity"
+    ],
+    answer: "B. The idea that we detect stimuli based on both the signal’s strength and our mental state",
+    explanation: "Signal detection theory explains how we detect weak signals depending on both the signal strength and our psychological state."
+  },
+  {
+    question: "2. What is not a sensation?",
+    options: [
+      "A. Hearing a bell ring",
+      "B. Feeling the warmth of the sun",
+      "C. Smelling a rose",
+      "D. Thinking about a memory"
+    ],
+    answer: "D. Thinking about a memory",
+    explanation: "Thinking about a memory is a cognitive process, not a sensory one, since it doesn’t involve direct physical stimulation."
+  },
+  {
+    question: "3. What is Perception?",
+    options: [
+      "A. The process of detecting physical energy from the environment",
+      "B. The interpretation and organization of sensory information",
+      "C. The reflex response to a stimulus",
+      "D. The process of transmitting signals through the spinal cord"
+    ],
+    answer: "B. The interpretation and organization of sensory information",
+    explanation: "Perception is how the brain interprets and organizes sensory input into meaningful experiences."
+  },
+  {
+    question: "4. Which is an example of Sensory adaptation?",
+    options: [
+      "A. The process of detecting physical energy from the environment",
+      "B. The process of transmitting signals through the spinal cord",
+      "C. The reflex response to a stimulus",
+      "D. You forget your phone is in your pocket because your skin adapts to the feeling."
+    ],
+    answer: "D. You forget your phone is in your pocket because your skin adapts to the feeling.",
+    explanation: "Sensory adaptation occurs when sensory receptors become less responsive to unchanging stimuli."
+  },
+  {
+    question: "5. What German Scientist studied and found out about absolute threshold?",
+    options: [
+      "A. Arthur Schopenhauer",
+      "B. Gustav Fechner",
+      "C. Wilhelm Wundt",
+      "D. Ernst Heinrich Weber"
+    ],
+    answer: "B. Gustav Fechner",
+    explanation: "Gustav Fechner studied the concept of absolute threshold, which is the minimum stimulation needed to detect a stimulus."
+  }
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+    const explanationEl = document.getElementById("explanation");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+      explanationEl.textContent = "";
+      nextBtn.disabled = true;
+      answered = false;
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.classList.add("option");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (answered) return; // Prevent double answers
+
+      answered = true;
+      nextBtn.disabled = false; // Allow Next only after answering
+
+      const correct = questions[currentQuestion].answer;
+      const explanation = questions[currentQuestion].explanation;
+
+      Array.from(optionsEl.children).forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) btn.style.background = "#4CAF50"; // green
+        else if (btn.textContent === selected) btn.style.background = "#E74C3C"; // red
+      });
+
+      if (selected === correct) {
+        score++;
+        explanationEl.innerHTML = `✅ Correct! ${explanation}`;
+      } else {
+        explanationEl.innerHTML = `❌ Wrong! The correct answer is <b>${correct}</b>.<br>${explanation}`;
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (!answered) return; // double safety
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+  function showResult() {
+  questionEl.style.display = "none";
+  optionsEl.style.display = "none";
+  nextBtn.style.display = "none";
+  explanationEl.style.display = "none";
+
+  let message = "";
+
+  if (score === questions.length) {
+    message = "Good Job! 🎉";
+  } else if (score >= Math.floor(questions.length / 2)) {
+    message = "Nice effort!";
+  } else {
+    message = "You need to pay attention and study more bro ngl 😅";
+  }
+
+  resultEl.innerHTML = `You got ${score} out of ${questions.length} correct!<br>${message}`;
+}
+
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
+
